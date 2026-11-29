@@ -150,7 +150,8 @@ const ArtistPage: Page<GetPropsTypesFrom<typeof prepareSSR>> = ({ props }) => {
 	const artistIdentifier =
 		props?.artistIdentifier ?? getSlugOrId(router.query);
 	const artist = useQuery(artistQuery, artistIdentifier);
-	const areas = useAreas(artist.data?.birthArea ?? artist.data?.activityArea);
+	const birthAreas = useAreas(artist.data?.birthArea);
+	const activityArea = useAreas(artist.data?.activityArea);
 	const albums = latestAlbumsQuery.map(({ type, query }) => ({
 		type: type,
 
@@ -266,7 +267,7 @@ const ArtistPage: Page<GetPropsTypesFrom<typeof prepareSSR>> = ({ props }) => {
 						<Container
 							maxWidth={false}
 							sx={{
-								paddingBottom: areas?.length ? 0 : 4,
+								paddingBottom: birthAreas?.length ? 0 : 4,
 								paddingTop: 3,
 							}}
 						>
@@ -277,24 +278,17 @@ const ArtistPage: Page<GetPropsTypesFrom<typeof prepareSSR>> = ({ props }) => {
 					</Box>
 				)}
 
-				{areas && (
-					<Box>
-						<Typography variant="h6" component={"span"}>
-							{`${t("misc.from")}: `}
-						</Typography>
-						{areas.map((area, idx) => (
-							<Fragment key={area.id}>
-								<MUILink
-									component={Link}
-									underline="hover"
-									href={`/areas/${area.id}`}
-								>
-									{area.name}
-								</MUILink>
-								{idx < areas.length - 1 ? ", " : null}
-							</Fragment>
-						))}
-					</Box>
+				{activityArea && (
+					<ArtistAreaFooter
+						areas={activityArea}
+						header={t("misc.basedIn")}
+					/>
+				)}
+				{birthAreas && (
+					<ArtistAreaFooter
+						areas={birthAreas}
+						header={t("misc.from")}
+					/>
 				)}
 				{(externalMetadata.data === undefined ||
 					externalMetadata.data?.sources.length) && (
@@ -325,6 +319,34 @@ const ArtistPage: Page<GetPropsTypesFrom<typeof prepareSSR>> = ({ props }) => {
 					</>
 				)}
 			</Stack>
+		</Box>
+	);
+};
+
+const ArtistAreaFooter = ({
+	areas,
+	header,
+}: {
+	areas: Area[];
+	header: string;
+}) => {
+	return (
+		<Box>
+			<Typography variant="h6" component={"span"}>
+				{`${header}: `}
+			</Typography>
+			{areas.map((area, idx) => (
+				<Fragment key={area.id}>
+					<MUILink
+						component={Link}
+						underline="hover"
+						href={`/areas/${area.id}`}
+					>
+						{area.name}
+					</MUILink>
+					{idx < areas.length - 1 ? ", " : null}
+				</Fragment>
+			))}
 		</Box>
 	);
 };

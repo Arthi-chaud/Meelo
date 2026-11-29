@@ -285,6 +285,7 @@
 	},
 	"misc": {
 		"from": "From",
+		"basedIn": "Based in",
 		"loading": "Loading",
 		"no": "No",
 		"yes": "Yes"
