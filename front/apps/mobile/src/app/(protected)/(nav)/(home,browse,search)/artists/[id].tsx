@@ -19,6 +19,7 @@ import {
 	type AlbumWithRelations,
 } from "@/models/album";
 import type { Area } from "@/models/area";
+import type { ArtistWithRelations } from "@/models/artist";
 import { albumTypeToTranslationKey } from "@/models/utils";
 import type { VideoSortingKey, VideoWithRelations } from "@/models/video";
 import { VideoTypeIsExtra } from "@/models/video";
@@ -83,7 +84,7 @@ type ArtistPageSection =
 			props: ComponentProps<typeof ExternalMetadataDescriptionSection>;
 	  }
 	| {
-			type: "fromSection";
+			type: "areaSection";
 			props: ComponentProps<typeof AreaSection>;
 	  }
 	| {
@@ -91,8 +92,13 @@ type ArtistPageSection =
 			props: ComponentProps<typeof ExternalMetadataSourcesSection>;
 	  };
 
-const AreaSection = ({ areas }: { areas: Area[] | null | undefined }) => {
-	const { t } = useTranslation();
+const AreaSection = ({
+	areas,
+	heading,
+}: {
+	areas: Area[] | null | undefined;
+	heading: string;
+}) => {
 	if (!areas) {
 		return null;
 	}
@@ -101,7 +107,7 @@ const AreaSection = ({ areas }: { areas: Area[] | null | undefined }) => {
 			<Text
 				variant="itemLabel"
 				style={[{ flex: 0 }, styles.areaText]}
-				content={`${t("misc.from")} `}
+				content={`${heading} `}
 			/>
 			<View style={styles.areaListContainer}>
 				{areas.map((area, index) => (
@@ -137,7 +143,7 @@ const renderSection = (section: ArtistPageSection) => {
 			return <Row {...section.props} />;
 		case "aboutSection":
 			return <ExternalMetadataDescriptionSection {...section.props} />;
-		case "fromSection":
+		case "areaSection":
 			return <AreaSection {...section.props} />;
 		case "externalLinks":
 			return <ExternalMetadataSourcesSection {...section.props} />;
@@ -157,13 +163,50 @@ const filterSections = (sections: ArtistPageSection[]): ArtistPageSection[] => {
 				return section.props.items?.length !== 0;
 			case "aboutSection":
 				return section.props.externalMetadata !== null;
-			case "fromSection":
+			case "areaSection":
 				return section.props.areas !== null;
 			case "externalLinks":
 				return section.props.externalMetadata?.sources.length !== 0;
 		}
 		return true;
 	});
+};
+
+const useArtistAreas = (
+	artist: ArtistWithRelations<"birthArea" | "activityArea"> | undefined,
+) => {
+	const birthArea = artist ? artist.birthArea : undefined;
+	const activityArea = artist ? artist.activityArea : undefined;
+	const { data: parentBirthAreas } = useQuery(getParentAreas, birthArea?.id);
+	const { data: parentActivityAreas } = useQuery(
+		getParentAreas,
+		activityArea?.id,
+	);
+	const concatAreas = useCallback(
+		(
+			baseArea: Area | null | undefined,
+			parentAreas: Area[] | undefined,
+		) => {
+			if (!baseArea) {
+				return baseArea;
+			}
+			if (parentAreas === undefined) {
+				return undefined;
+			}
+			return [baseArea, ...parentAreas];
+		},
+		[],
+	);
+	const activityAreas = useMemo(
+		() => concatAreas(activityArea, parentActivityAreas),
+		[activityArea, parentActivityAreas, concatAreas],
+	);
+	const birthAreas = useMemo(
+		() => concatAreas(birthArea, parentBirthAreas),
+		[birthArea, parentBirthAreas, concatAreas],
+	);
+
+	return { activityAreas, birthAreas };
 };
 
 export default function ArtistView() {
@@ -175,8 +218,7 @@ export default function ArtistView() {
 		getArtist(artistId, ["illustration", "birthArea", "activityArea"]),
 	);
 	const { data: artist } = artistQuery;
-	const area = artist ? (artist.birthArea ?? artist.activityArea) : undefined;
-	const { data: parentAreas } = useQuery(getParentAreas, area?.id);
+	const { activityAreas, birthAreas } = useArtistAreas(artist);
 	const albumTypeQueries = useQueries(
 		...AlbumType.map(
 			(
@@ -189,15 +231,6 @@ export default function ArtistView() {
 			> => [() => albumTypeQuery(type, artistId)],
 		),
 	);
-	const areas = useMemo(() => {
-		if (!area) {
-			return area;
-		}
-		if (parentAreas === undefined) {
-			return undefined;
-		}
-		return [area, ...parentAreas];
-	}, [area, parentAreas]);
 	const topSongs = useInfiniteQuery(() =>
 		getSongs(
 			{ artist: artistId },
@@ -399,7 +432,14 @@ export default function ArtistView() {
 					},
 				]
 			: []) satisfies ArtistPageSection[]),
-		{ type: "fromSection", props: { areas } },
+		{
+			type: "areaSection",
+			props: { areas: activityAreas, heading: t("misc.basedIn") },
+		},
+		{
+			type: "areaSection",
+			props: { areas: birthAreas, heading: t("misc.from") },
+		},
 		...((externalMetadata !== null
 			? [
 					{
