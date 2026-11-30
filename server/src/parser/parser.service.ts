@@ -212,9 +212,9 @@ export default class ParserService {
 			if (!sstart && !ssend) {
 				// If there is no delimiters
 				featureSubGroup = strippedGroup.match(
-					/(\s+ft\.?|feat(uring|\.)?)\s+(?<artists>.*)$/i,
+					/(\s+((ft\.?)|(feat(uring|\.)?)))\s+(?<artists>.*)$/i,
 				);
-				artistGroupIndex = 3;
+				artistGroupIndex = 6;
 			}
 			if (featureSubGroup == null) {
 				if (!sstart && !ssend) {

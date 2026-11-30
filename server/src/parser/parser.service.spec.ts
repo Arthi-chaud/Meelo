@@ -342,6 +342,14 @@ describe("Parser Service", () => {
 			["Good Times With Bad People", "Good Times With Bad People", []],
 			["Lift Me Up", "Lift Me Up", []],
 			["Lift Me Up (Remix)", "Lift Me Up (Remix)", []],
+			// NOTE: See issue 2237
+			[
+				"scarescraper: defeat the crows",
+				"scarescraper: defeat the crows",
+				[],
+			],
+
+			["I got the wherewithall", "I got the wherewithall", []],
 		] as const;
 
 		for (const [
