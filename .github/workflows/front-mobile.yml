@@ -129,7 +129,7 @@ jobs:
             ./front/apps/mobile/${{ env.APK_NAME }}
   IOS:
     name: Build (iOS)
-    runs-on: macos-26
+    runs-on: xcode-27
     needs: [Biome, Typecheck]
     permissions:
       contents: write
