@@ -238,7 +238,7 @@ export default class FileService {
 		const library = await this.libraryService.get({ id: file.libraryId });
 		const libraryPath = this.fileManagerService.getLibraryFullPath(library);
 
-		return `${libraryPath}/${file.path}`.normalize();
+		return `${libraryPath}/${file.path}`;
 	}
 
 	async delete(where: FileQueryParameters.DeleteInput[]) {
