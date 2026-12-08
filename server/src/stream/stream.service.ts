@@ -151,7 +151,7 @@ export class StreamService {
 					end: requestedEndByte,
 				}),
 				res,
-				(err) => {
+				(err: NodeJS.ErrnoException | null) => {
 					if (err) {
 						this.logger.error(err);
 					}
