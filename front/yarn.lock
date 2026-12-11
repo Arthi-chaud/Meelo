@@ -4680,7 +4680,7 @@ __metadata:
     "@tanstack/react-query": "npm:^5.100.5"
     jotai: "npm:3.0.2"
     react: "npm:19.2.3"
-    type-fest: "npm:^5.6.0"
+    type-fest: "npm:^6.0.0"
     typescript: "npm:5.9.3"
     yup: "npm:^1.7.1"
   languageName: unknown
@@ -8001,7 +8001,7 @@ __metadata:
     react-native-video: "npm:^7.0.0-beta.10"
     react-native-worklets: "npm:^0.14.0"
     state: "workspace:^"
-    type-fest: "npm:^5.6.0"
+    type-fest: "npm:^6.0.0"
     typescript: "npm:5.9.3"
     ui: "workspace:^"
     utils: "workspace:^"
@@ -8012,7 +8012,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "models@workspace:packages/models"
   dependencies:
-    type-fest: "npm:^5.6.0"
+    type-fest: "npm:^6.0.0"
     typescript: "npm:5.9.3"
     yup: "npm:^1.7.1"
   languageName: unknown
@@ -10410,12 +10410,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"type-fest@npm:^5.6.0":
-  version: 5.10.0
-  resolution: "type-fest@npm:5.10.0"
+"type-fest@npm:^6.0.0":
+  version: 6.0.3
+  resolution: "type-fest@npm:6.0.3"
   dependencies:
     tagged-tag: "npm:^1.0.0"
-  checksum: 10c0/313c5d0e37a3f1cc82e942f3228f897623c8b54a63a8a95532d0c2c21ab200793caa70bd8904a83fd713eb28d87ba32468b09b345ef6efa25cecb345b467226f
+  checksum: 10c0/f02b2cf35ac3ed1ad23cb567d24da4275a30500dd47ceb84c529392834f5dfa84b75926b8db73a7f9e929335a16c5c65c27a0dce2c1ed9c331af4e265f0259b2
   languageName: node
   linkType: hard
 
@@ -10765,7 +10765,7 @@ __metadata:
     react-i18next: "npm:^17.0.6"
     react-infinite-scroller: "npm:^1.2.6"
     react-use: "npm:^17.6.0"
-    type-fest: "npm:^5.6.0"
+    type-fest: "npm:^6.0.0"
     typescript: "npm:5.9.3"
     usehooks-ts: "npm:^3.0.0"
     uuid: "npm:^14.0.0"
