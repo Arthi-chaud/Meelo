@@ -7989,7 +7989,7 @@ __metadata:
     react-native-draggable-flatlist: "npm:^4.0.3"
     react-native-edge-to-edge: "npm:^1.8.2"
     react-native-gesture-handler: "npm:~3.5.0"
-    react-native-keyboard-controller: "npm:1.23.1"
+    react-native-keyboard-controller: "npm:1.24.0"
     react-native-mmkv: "npm:4.3.2"
     react-native-nitro-modules: "npm:0.37.2"
     react-native-reanimated: "npm:~4.8.0"
@@ -8925,16 +8925,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-keyboard-controller@npm:1.23.1":
-  version: 1.23.1
-  resolution: "react-native-keyboard-controller@npm:1.23.1"
+"react-native-keyboard-controller@npm:1.24.0":
+  version: 1.24.0
+  resolution: "react-native-keyboard-controller@npm:1.24.0"
   dependencies:
     react-native-is-edge-to-edge: "npm:^1.2.1"
   peerDependencies:
     react: "*"
     react-native: "*"
     react-native-reanimated: ">=3.0.0"
-  checksum: 10c0/e5f5cb38d5fbfc1fa9fb4dc39a0e5e698a1e8ea816c9e82b257cf8e22aed188b1f12176a6831145dd2302419007c7e275bd9bb78204eeaaf5e666578a4afb8d3
+  checksum: 10c0/6caaac065e46e05040d4b2195e6bf3faa0b98158574d0426454e7e3b36c5a12c62ce0c84ac0444cde376f7e545b9bbf1a610ac0b034058b4631685c1a1c36095
   languageName: node
   linkType: hard
 
