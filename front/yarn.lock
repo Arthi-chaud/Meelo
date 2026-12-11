@@ -4445,65 +4445,63 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@videojs/core@npm:10.0.0-beta.21":
-  version: 10.0.0-beta.21
-  resolution: "@videojs/core@npm:10.0.0-beta.21"
+"@videojs/core@npm:10.0.0-beta.11":
+  version: 10.0.0-beta.11
+  resolution: "@videojs/core@npm:10.0.0-beta.11"
   dependencies:
-    "@videojs/spf": "npm:10.0.0-beta.21"
-    "@videojs/store": "npm:10.0.0-beta.21"
-    "@videojs/utils": "npm:10.0.0-beta.21"
+    "@videojs/spf": "npm:10.0.0-beta.11"
+    "@videojs/store": "npm:10.0.0-beta.11"
+    "@videojs/utils": "npm:10.0.0-beta.11"
     dashjs: "npm:^5.0.0"
     hls.js: "npm:^1.6.7"
-    mux-embed: "npm:^5.17.10"
-  checksum: 10c0/65383e51baec9c598f6b884b1a60f8d49fff94bce01615bde02b431dfadce1a6ffa6692d103c3cafbabc1d13e082850e10ce05c7efeaf4262f5778b0ea9ba485
+  checksum: 10c0/5cb30fdf9185ac9446c34f9fce7f722e8432fa271560d78715bc565b82f0b62d3fc98403fda7e7ec3240187c1224c0a0602220778492d3caae69f2fed00939b1
   languageName: node
   linkType: hard
 
-"@videojs/react@npm:^10.0.0-beta.11":
-  version: 10.0.0-beta.21
-  resolution: "@videojs/react@npm:10.0.0-beta.21"
+"@videojs/react@npm:10.0.0-beta.11":
+  version: 10.0.0-beta.11
+  resolution: "@videojs/react@npm:10.0.0-beta.11"
   dependencies:
-    "@videojs/core": "npm:10.0.0-beta.21"
-    "@videojs/spf": "npm:10.0.0-beta.21"
-    "@videojs/store": "npm:10.0.0-beta.21"
-    "@videojs/utils": "npm:10.0.0-beta.21"
+    "@videojs/core": "npm:10.0.0-beta.11"
+    "@videojs/spf": "npm:10.0.0-beta.11"
+    "@videojs/store": "npm:10.0.0-beta.11"
+    "@videojs/utils": "npm:10.0.0-beta.11"
   peerDependencies:
-    react: ^18.0.0 || ^19.0.0
-  checksum: 10c0/766a235a8c3fc28df863c27c659c7196b27c552e06b95e9cebb38fada36d80299144051b42d71d889b8843cd968f3a65ffff6fe13d20eeea182990e706548144
+    react: ">=16.8.0"
+  checksum: 10c0/d059ee60a2c7de8f17efefe43fca8327e7085e058c265c0c05315709a853b6befa976be1f522df19e2abb4c2e2e55a198dc6a8cc8afe5f1c282c5b406e8d48cf
   languageName: node
   linkType: hard
 
-"@videojs/spf@npm:10.0.0-beta.21":
-  version: 10.0.0-beta.21
-  resolution: "@videojs/spf@npm:10.0.0-beta.21"
+"@videojs/spf@npm:10.0.0-beta.11":
+  version: 10.0.0-beta.11
+  resolution: "@videojs/spf@npm:10.0.0-beta.11"
   dependencies:
-    "@videojs/utils": "npm:10.0.0-beta.21"
-    signal-polyfill: "npm:^0.2.2"
-  checksum: 10c0/34e68200d2aa6a786bc6fd30dbc84588c13312481d193e0db30f97ff82a6e4aa261a89e07bb759557b4478463822528445ba6d8a91cefa4fd8445b4ef0fa14b4
+    "@videojs/utils": "npm:10.0.0-beta.11"
+  checksum: 10c0/905e4cb1cc781d609f54e8eb78dbea89bb92f12eddb018a4306dff5445918944a7165fd85b302ae5be6b069562000c2de58e7d25f711e61648169629f3aa235b
   languageName: node
   linkType: hard
 
-"@videojs/store@npm:10.0.0-beta.21":
-  version: 10.0.0-beta.21
-  resolution: "@videojs/store@npm:10.0.0-beta.21"
+"@videojs/store@npm:10.0.0-beta.11":
+  version: 10.0.0-beta.11
+  resolution: "@videojs/store@npm:10.0.0-beta.11"
   dependencies:
-    "@videojs/utils": "npm:10.0.0-beta.21"
+    "@videojs/utils": "npm:10.0.0-beta.11"
   peerDependencies:
-    "@videojs/element": 10.0.0-beta.21
+    "@videojs/element": 10.0.0-beta.11
     react: ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@videojs/element":
       optional: true
     react:
       optional: true
-  checksum: 10c0/ca94e2f3570aa9d0e88643e12c9241faf7ee6cac2ea4fef1ceac33d52fc45c1bcb93b7e3a058eaf70023b5e7a6add09be08c6df518709667034db4cbcc1b36b4
+  checksum: 10c0/fd96cfafb32516f3014ca50889fe8cbe8e0334a60dd4422d6e24057f2824762106f120382294d2992ac1c9c5bc89d7b888d549e82224b349df76a0ddcef4baba
   languageName: node
   linkType: hard
 
-"@videojs/utils@npm:10.0.0-beta.21":
-  version: 10.0.0-beta.21
-  resolution: "@videojs/utils@npm:10.0.0-beta.21"
-  checksum: 10c0/d9763be1285a382abae7c12e23a2311ad4579aae38db4066e88b5d19ed699f9538ae915a058a87afc387134715e44b37589a28fa3bb6616fdc62e87b1f5c1155
+"@videojs/utils@npm:10.0.0-beta.11":
+  version: 10.0.0-beta.11
+  resolution: "@videojs/utils@npm:10.0.0-beta.11"
+  checksum: 10c0/6137fdc897a6fd335057ac9eb0df2e0789f0e97975f2dd9e3fc6f6033d5e9725130637ef0200f8f114c93d7bab69f1bd154bb9e13f532aa10211571a2c58ecdd
   languageName: node
   linkType: hard
 
@@ -8071,13 +8069,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"mux-embed@npm:^5.17.10":
-  version: 5.18.0
-  resolution: "mux-embed@npm:5.18.0"
-  checksum: 10c0/3c7a96d866ae55ea0b3ec93cc3bfd14b72be36caffd4dd23fe978d17971384cd56eb715dc5fcb6d3fe35f0384472e6f048befce5d9e4733abc7c7188ceae6448
-  languageName: node
-  linkType: hard
-
 "nano-css@npm:^5.6.2":
   version: 5.6.2
   resolution: "nano-css@npm:5.6.2"
@@ -9083,15 +9074,15 @@ __metadata:
   linkType: hard
 
 "react-native-video@npm:^7.0.0-beta.10":
-  version: 7.0.0-beta.12
-  resolution: "react-native-video@npm:7.0.0-beta.12"
+  version: 7.0.0-rc.0
+  resolution: "react-native-video@npm:7.0.0-rc.0"
   dependencies:
-    "@videojs/react": "npm:^10.0.0-beta.11"
+    "@videojs/react": "npm:10.0.0-beta.11"
   peerDependencies:
     react: "*"
-    react-native: "*"
-    react-native-nitro-modules: ">=0.35.0"
-  checksum: 10c0/7ebfd6803be1b623abe353fcdd6754983b853766801c881f04b6e4885c64f17ab2284de06d48bdbb699faeaedfa940676b79feeb1a6bd84f6e3dd61c1926aae7
+    react-native: ">=0.84.0"
+    react-native-nitro-modules: ">=0.37.2"
+  checksum: 10c0/25e378d94686978a5af1f143a1c6e45c34454f2fdfb557cc27c2388b0023bdfeea5827f9341ff151d7999cba64e79460c0cbc4d1b0c5dd8f6f0968ad705f569a
   languageName: node
   linkType: hard
 
@@ -9849,13 +9840,6 @@ __metadata:
   version: 3.0.7
   resolution: "signal-exit@npm:3.0.7"
   checksum: 10c0/25d272fa73e146048565e08f3309d5b942c1979a6f4a58a8c59d5fa299728e9c2fcd1a759ec870863b1fd38653670240cd420dad2ad9330c71f36608a6a1c912
-  languageName: node
-  linkType: hard
-
-"signal-polyfill@npm:^0.2.2":
-  version: 0.2.2
-  resolution: "signal-polyfill@npm:0.2.2"
-  checksum: 10c0/485b0e66d93961454af32e7fbff88130138dffcbf7bce35e5c873d760ceb9ce33a125dd63cc59454c739c43246980515b1162cbe0ebc975a974ee036fb58d18a
   languageName: node
   linkType: hard
 
