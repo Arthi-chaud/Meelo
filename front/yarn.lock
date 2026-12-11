@@ -5325,14 +5325,14 @@ __metadata:
   linkType: hard
 
 "cookies-next@npm:^6.0.0":
-  version: 6.1.1
-  resolution: "cookies-next@npm:6.1.1"
+  version: 6.2.0
+  resolution: "cookies-next@npm:6.2.0"
   dependencies:
     cookie: "npm:^1.0.1"
   peerDependencies:
     next: ">=15.0.0"
     react: ">= 16.8.0"
-  checksum: 10c0/09b53c819b532c70de4645c615b308652ab529c56f52b00aaa16bbc6caea2be8de6fbb2187ef882ea39831fc4b445d90898990f21ee3ccd9a124fadd31320391
+  checksum: 10c0/9556e3452c96df94843434f11a3de19035b86a643ecb1e036ef5e60367f8407d0b53f4410472a99cda254d0f506d0c23afdeb746000b449dcb615dea31441be6
   languageName: node
   linkType: hard
 
