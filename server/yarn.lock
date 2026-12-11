@@ -3279,9 +3279,9 @@ __metadata:
   linkType: hard
 
 "amqplib@npm:^2.0.0":
-  version: 2.4.0
-  resolution: "amqplib@npm:2.4.0"
-  checksum: 10c0/b6db4e5d9928371e23d09b0ca9a76af3e9b052637eb40a2e7c89f621c86095d5363e88b01534c97ee451d8c3139a2f214fd37889a0bc8a5d2e4d6f8fe66016ba
+  version: 2.4.4
+  resolution: "amqplib@npm:2.4.4"
+  checksum: 10c0/861abce028c8ac28089df5a2293e3399e7faa05398ec72305aa2e5e193557695e3ee4ef854cfb01630feeb79d56831e4738a4d37c60372aec3942bacb0740349
   languageName: node
   linkType: hard
 
