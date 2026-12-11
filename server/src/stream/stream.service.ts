@@ -18,6 +18,7 @@
 
 import * as fs from "node:fs";
 import path from "node:path";
+import { pipeline } from "node:stream";
 import { HttpService } from "@nestjs/axios";
 import { forwardRef, HttpStatus, Inject, Injectable } from "@nestjs/common";
 import { createProxyMiddleware } from "http-proxy-middleware";
@@ -144,12 +145,21 @@ export class StreamService {
 			}
 		}
 		try {
-			fs.createReadStream(fullFilePath, {
-				start: requestedStartByte,
-				end: requestedEndByte,
-			}).pipe(res);
+			pipeline(
+				fs.createReadStream(fullFilePath, {
+					start: requestedStartByte,
+					end: requestedEndByte,
+				}),
+				res,
+				(err: NodeJS.ErrnoException | null) => {
+					if (err) {
+						this.logger.error(err);
+					}
+				},
+			);
 		} catch (err) {
 			this.logger.error(err);
+			res.status(HttpStatus.INTERNAL_SERVER_ERROR).end();
 		}
 	}
 }
