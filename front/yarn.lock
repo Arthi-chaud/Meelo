@@ -7996,7 +7996,7 @@ __metadata:
     react-native-safe-area-context: "npm:~5.11.1"
     react-native-svg: "npm:15.16.1"
     react-native-toast-message: "npm:^2.5.2"
-    react-native-unistyles: "npm:3.8.2"
+    react-native-unistyles: "npm:3.9.0"
     react-native-uuid: "npm:^3.0.0"
     react-native-video: "npm:^7.0.0-beta.10"
     react-native-worklets: "npm:^0.14.0"
@@ -9049,9 +9049,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-unistyles@npm:3.8.2":
-  version: 3.8.2
-  resolution: "react-native-unistyles@npm:3.8.2"
+"react-native-unistyles@npm:3.9.0":
+  version: 3.9.0
+  resolution: "react-native-unistyles@npm:3.9.0"
   dependencies:
     "@babel/types": "npm:7.29.8"
   peerDependencies:
@@ -9066,7 +9066,7 @@ __metadata:
       optional: true
     react-native-reanimated:
       optional: true
-  checksum: 10c0/ca10b1964ca24cd825565ba0060eec428e7473c3888c463bd039fbb9f0a1b0ec1bb1b34feb487e2c8353e9b0d049f389e73f656f8fc23759c0d57e90c89bdbe5
+  checksum: 10c0/e356dc9e7ccdd9de14c50ba89e2015a618392c747cd571d6c466a5152c7f7965ccc43c0ea65a3fa8df1f5eb81a6ddc06c6eab2d33026dde10eb925eafe468451
   languageName: node
   linkType: hard
 
