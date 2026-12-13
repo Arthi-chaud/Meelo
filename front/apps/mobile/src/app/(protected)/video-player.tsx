@@ -9,13 +9,24 @@ import {
 	SafeAreaView,
 	useSafeAreaInsets,
 } from "react-native-safe-area-context";
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { VideoView } from "react-native-video";
 import { videoPlayerAtom } from "~/components/player/context";
 import { currentTrackAtom } from "~/components/player/state";
 import { Controls } from "~/pages/video-player/controls";
 
-//TODO Try to avoid flicker from the video player
+// NOTE: Regular safe area view, but ignore the bottom bar on ios
+// when in landscape
+const SafeAreaView_ = withUnistyles(
+	SafeAreaView,
+	Platform.OS === "ios"
+		? (_, rt) => ({
+				edges: rt.isLandscape
+					? (["top", "left", "right"] as const)
+					: undefined,
+			})
+		: undefined,
+);
 
 export default function FullscreenVideoPlayer() {
 	const isMobile = Device.deviceType !== Device.DeviceType.TABLET;
@@ -58,7 +69,7 @@ export default function FullscreenVideoPlayer() {
 					animation: "slide_from_right",
 				}}
 			/>
-			<SafeAreaView style={styles.root}>
+			<SafeAreaView_ style={styles.root}>
 				<Controls
 					style={[
 						styles.controls,
@@ -73,7 +84,7 @@ export default function FullscreenVideoPlayer() {
 						style={{ height: "100%", width: "100%" }}
 					/>
 				)}
-			</SafeAreaView>
+			</SafeAreaView_>
 		</>
 	);
 }
