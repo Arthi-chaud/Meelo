@@ -1,7 +1,7 @@
 # https://github.com/marketplace/actions/labeler#create-workflow
 name: "Pull Request Labeler"
 on:
-  - pull_request_target
+  - pull_request #NOTE: See change on 02/12/2026. Means it wont work on forks
 
 jobs:
   labeler:
