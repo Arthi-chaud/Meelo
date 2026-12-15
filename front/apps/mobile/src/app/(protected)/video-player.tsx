@@ -89,6 +89,8 @@ export default function FullscreenVideoPlayer() {
 						ref={ref}
 						player={player}
 						keepScreenAwake
+						autoEnterPictureInPicture
+						pictureInPicture
 						style={{ height: "100%", width: "100%" }}
 					/>
 				)}

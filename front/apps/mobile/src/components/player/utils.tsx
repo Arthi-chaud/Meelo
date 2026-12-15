@@ -78,12 +78,12 @@ export const usePlayerPip = (
 		const sub = AppState.addEventListener("change", (state) => {
 			if (
 				state === "background" &&
-				ref.current.canEnterPictureInPicture() &&
+				ref.current?.canEnterPictureInPicture() &&
 				handle?.isPlaying
 			) {
-				ref.current.enterPictureInPicture();
+				ref.current?.enterPictureInPicture();
 			} else if (state === "active") {
-				ref.current.exitPictureInPicture();
+				ref.current?.exitPictureInPicture();
 			}
 		});
 

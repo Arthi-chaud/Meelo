@@ -353,6 +353,7 @@ const IllustrationOrVideo = () => {
 				ref={ref}
 				player={player}
 				style={styles.video}
+				autoEnterPictureInPicture
 				pictureInPicture
 			/>
 		);
