@@ -192,7 +192,7 @@ describe("User Controller", () => {
 });
 
 // For password update, plugs in authentication guards
-describe("User Controller", () => {
+describe("Password Management", () => {
 	let app: INestApplication;
 	let dummyRepository: TestPrismaService;
 	let userToken: string;

@@ -9,7 +9,6 @@ import {
 	ResourceEventPriority,
 } from "src/events/events.service";
 import { UnhandledORMErrorException } from "src/exceptions/orm-exceptions";
-import LabelService from "src/label/label.service";
 import Logger from "src/logger/logger";
 import { PaginationParameters } from "src/pagination/models/pagination-parameters";
 import { Prisma } from "src/prisma/generated/client";
@@ -33,7 +32,6 @@ export class SeriesService extends SearchableRepositoryService {
 		@InjectMeiliSearch() protected readonly meiliSearch: Meilisearch,
 		private readonly prismaService: PrismaService,
 		private eventService: EventsService,
-		private labelService: LabelService,
 		@Inject(forwardRef(() => AlbumService))
 		private albumService: AlbumService,
 	) {

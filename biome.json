@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -9,10 +9,10 @@
 	"files": {
 		"includes": [
 			"**",
-			"!**/.yarn/**",
-			"!**/dist/**",
+			"!**/.yarn",
+			"!**/dist",
 			"!**/package.json",
-			"!**/.expo/**"
+			"!**/.expo"
 		]
 	},
 	"formatter": {

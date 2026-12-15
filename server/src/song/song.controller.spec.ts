@@ -133,7 +133,7 @@ describe("Song Controller", () => {
 					});
 				});
 		});
-		it("should return songs w/ artist", () => {
+		it("should return songs w/ artist + featuring", () => {
 			return request(app.getHttpServer())
 				.get("/songs?take=1&with=artist,featuring")
 				.expect(200)
@@ -585,7 +585,7 @@ describe("Song Controller", () => {
 				});
 		});
 
-		it("Should update Song's Type", () => {
+		it("Should update Song's Genres", () => {
 			return request(app.getHttpServer())
 				.put(`/songs/${dummyRepository.songB1.id}`)
 				.send({

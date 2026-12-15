@@ -74,7 +74,6 @@ export class SearchHistoryController {
 			pagination,
 		);
 		return Promise.all(
-			// biome-ignore lint: All cases are covered
 			history.map(async (historyItem) => {
 				const { type, item } = historyItem;
 				//TODO: Leave key in response
