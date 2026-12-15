@@ -3011,8 +3011,8 @@ __metadata:
   linkType: hard
 
 "@legendapp/list@npm:^3.7.3":
-  version: 3.7.3
-  resolution: "@legendapp/list@npm:3.7.3"
+  version: 3.9.4
+  resolution: "@legendapp/list@npm:3.9.4"
   dependencies:
     use-sync-external-store: "npm:^1.5.0"
   peerDependencies:
@@ -3022,7 +3022,7 @@ __metadata:
       optional: true
     react-native:
       optional: true
-  checksum: 10c0/2090fe6acd8a402d050e6ffd2b1ce917a6bddba60bbedcb49e72dd2cd959cf1e8ffda97c7a924bceb5c686094c9547110f0ca8a1cdcf73ae7f84d5f4c8d9301e
+  checksum: 10c0/c76e1a89f55318f2b2f4e12ee980e563430750848896ab769d21ddd43f1ef03e91a867b8ef76938b27a0fe4f79b12bddfc7d3eef461fb0647c68ac66cec33cc3
   languageName: node
   linkType: hard
 
