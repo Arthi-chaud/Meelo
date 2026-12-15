@@ -3,7 +3,7 @@ import { Stack, useRouter } from "expo-router";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { setStatusBarHidden } from "expo-status-bar";
 import { useAtom, useAtomValue } from "jotai";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Platform } from "react-native";
 import {
 	SafeAreaView,
@@ -31,6 +31,7 @@ const SafeAreaView_ = withUnistyles(
 export default function FullscreenVideoPlayer() {
 	const isMobile = Device.deviceType !== Device.DeviceType.TABLET;
 	const router = useRouter();
+	const [fitIsCover, setFitIsCover] = useState(false);
 	const [currentTrack] = useAtom(currentTrackAtom);
 	const player = useAtomValue(videoPlayerAtom);
 	const closePlayer = useCallback(() => {
@@ -75,10 +76,13 @@ export default function FullscreenVideoPlayer() {
 						styles.controls,
 						{ top: insets.top, bottom: insets.bottom },
 					]}
+					fitIsCover={fitIsCover}
+					toggleFit={() => setFitIsCover((b) => !b)}
 					close={closePlayer}
 				/>
 				{player && (
 					<VideoView
+						resizeMode={fitIsCover ? "cover" : "contain"}
 						player={player}
 						keepScreenAwake
 						style={{ height: "100%", width: "100%" }}

@@ -16,7 +16,12 @@ import { Bottom } from "./bottom";
 import { NavigationBar } from "./nav-bar";
 import { PlaybackControls } from "./playback";
 
-type Props = { style: ViewStyle[]; close: () => void };
+type Props = {
+	style: ViewStyle[];
+	close: () => void;
+	fitIsCover: boolean;
+	toggleFit: () => void;
+};
 export const Controls = (props: Props) => {
 	const opacity = useSharedValue(1);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -59,6 +64,8 @@ export const Controls = (props: Props) => {
 					<NavigationBar
 						style={styles.navigationHeader}
 						close={props.close}
+						fitIsCover={props.fitIsCover}
+						toggleFit={props.toggleFit}
 					/>
 					<View style={styles.playbackControls}>
 						<PlaybackControls />
