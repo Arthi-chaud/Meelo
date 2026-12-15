@@ -58,7 +58,6 @@ export class SearchController {
 		}
 		const items = await this.searchService.search(query);
 		return Promise.all(
-			// biome-ignore lint: All cases are covered
 			items.map(async ({ type, item }) => {
 				switch (type) {
 					case "video":
