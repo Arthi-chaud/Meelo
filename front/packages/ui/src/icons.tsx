@@ -136,6 +136,8 @@ export const CoverflowIcon: Icon = Iconsax.SliderHorizontal;
 
 export const AreaIcon: Icon = Iconsax.Location;
 
+export const FitCoverIcon: Icon = Iconsax.Maximize3;
+
 // Icons for song type
 export const SongTypeOriginalIcon: Icon = Iconsax.Music;
 export const SongTypeRemixIcon: Icon = Iconsax.Repeat;
