@@ -132,14 +132,14 @@ const LyricsView = ({
 		<View style={styles.tab}>
 			{lyrics?.plain.split("\n").map((line, idx) => (
 				<Text
-					key={idx}
+					key={`${idx}-${lowerSongName}`}
 					content={line}
 					style={styles.lyric}
 					variant={
 						lowerSongName &&
 						line.toLowerCase().includes(lowerSongName)
-							? "itemText"
-							: undefined
+							? "itemLabel"
+							: "itemText"
 					}
 				/>
 			))}
