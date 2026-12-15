@@ -1,11 +1,11 @@
 import { BottomSheetView, useBottomSheetModal } from "@gorhom/bottom-sheet";
 import { useRouter } from "expo-router";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
-import { type ComponentProps, useCallback, useMemo } from "react";
+import { type ComponentProps, useCallback, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
-import { VideoView } from "react-native-video";
+import { VideoView, type VideoViewRef } from "react-native-video";
 import { getIllustration } from "@/api/queries";
 import { loopModeAtom, nextLoopMode } from "@/state/player";
 import {
@@ -51,7 +51,7 @@ import {
 	rewindTrackAtom,
 	skipTrackAtom,
 } from "../state";
-import { useFormattedArtistName } from "../utils";
+import { useFormattedArtistName, usePlayerPip } from "../utils";
 
 export const Main = () => {
 	const { rt: _rt } = useUnistyles();
@@ -344,9 +344,18 @@ const ArtistNameButton = () => {
 const IllustrationOrVideo = () => {
 	const player = useAtomValue(videoPlayerAtom);
 	const currentTrack = useAtomValue(currentTrackAtom);
+	const ref = useRef<VideoViewRef>(null as any);
+	usePlayerPip(ref, player);
 
 	if (currentTrack?.track.type === "Video" && player) {
-		return <VideoView player={player} style={styles.video} />;
+		return (
+			<VideoView
+				ref={ref}
+				player={player}
+				style={styles.video}
+				pictureInPicture
+			/>
+		);
 	}
 	return (
 		<Illustration

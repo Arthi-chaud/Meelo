@@ -3,16 +3,17 @@ import { Stack, useRouter } from "expo-router";
 import * as ScreenOrientation from "expo-screen-orientation";
 import { setStatusBarHidden } from "expo-status-bar";
 import { useAtom, useAtomValue } from "jotai";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform } from "react-native";
 import {
 	SafeAreaView,
 	useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { VideoView } from "react-native-video";
+import { VideoView, type VideoViewRef } from "react-native-video";
 import { videoPlayerAtom } from "~/components/player/context";
 import { currentTrackAtom } from "~/components/player/state";
+import { usePlayerPip } from "~/components/player/utils";
 import { Controls } from "~/pages/video-player/controls";
 
 // NOTE: Regular safe area view, but ignore the bottom bar on ios
@@ -34,10 +35,12 @@ export default function FullscreenVideoPlayer() {
 	const [fitIsCover, setFitIsCover] = useState(false);
 	const [currentTrack] = useAtom(currentTrackAtom);
 	const player = useAtomValue(videoPlayerAtom);
+	const ref = useRef<VideoViewRef>(null as any);
 	const closePlayer = useCallback(() => {
 		router.back();
 	}, [isMobile]);
 
+	usePlayerPip(ref, player);
 	useEffect(() => {
 		if (currentTrack?.track.type !== "Video") closePlayer();
 	}, [currentTrack, closePlayer]);
@@ -83,6 +86,7 @@ export default function FullscreenVideoPlayer() {
 				{player && (
 					<VideoView
 						resizeMode={fitIsCover ? "cover" : "contain"}
+						ref={ref}
 						player={player}
 						keepScreenAwake
 						style={{ height: "100%", width: "100%" }}
