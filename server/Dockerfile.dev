@@ -1,5 +1,6 @@
 FROM node:26-alpine3.23 AS base
 RUN apk update && apk add openssl
+RUN npm install -g corepack && corepack enable
 
 FROM base AS builder
 WORKDIR /app
