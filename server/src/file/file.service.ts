@@ -16,6 +16,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import path from "node:path";
 import { forwardRef, Inject, Injectable } from "@nestjs/common";
 import { PrismaError } from "prisma-error-enum";
 import AlbumService from "src/album/album.service";
@@ -238,7 +239,7 @@ export default class FileService {
 		const library = await this.libraryService.get({ id: file.libraryId });
 		const libraryPath = this.fileManagerService.getLibraryFullPath(library);
 
-		return `${libraryPath}/${file.path}`.normalize();
+		return path.normalize(`${libraryPath}/${file.path}`);
 	}
 
 	async delete(where: FileQueryParameters.DeleteInput[]) {
