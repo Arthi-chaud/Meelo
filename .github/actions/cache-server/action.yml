@@ -6,6 +6,8 @@ runs:
     - name: Add build dependencies to container
       shell: sh
       run: apk add --update --no-progress tar
+    - run: npm install -g corepack && corepack enable
+      shell: sh
     - name: Cache
       uses: actions/cache@v6
       with:

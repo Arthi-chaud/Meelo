@@ -3,7 +3,7 @@
 }:
 pkgs.mkShell {
   packages = with pkgs; [
-    nodejs_24
+    nodejs_26
     yarn-berry
     biome
     prisma-language-server

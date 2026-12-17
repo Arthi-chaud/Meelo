@@ -1,4 +1,5 @@
-FROM node:24-alpine3.23
+FROM node:26-alpine3.23
+RUN npm install -g corepack && corepack enable
 WORKDIR /app
 ENV VERSION=dev
 ENV NEXT_PUBLIC_VERSION=dev
