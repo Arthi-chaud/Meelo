@@ -1,4 +1,4 @@
-import { useNavigation } from "expo-router";
+import { useCanGoBack, useNavigation } from "expo-router";
 import type { ComponentProps, RefObject } from "react";
 import { Platform, Pressable, type ViewInstance } from "react-native";
 import Animated from "react-native-reanimated";
@@ -9,8 +9,9 @@ import { Icon } from "~/primitives/icon";
 
 export const BackButton = () => {
 	const navigator = useNavigation();
+	const canGoBack = useCanGoBack();
 	return (
-		navigator.canGoBack() && (
+		canGoBack && (
 			<Pressable
 				style={styles.backButtonContainer}
 				onPress={() => navigator.goBack()}
