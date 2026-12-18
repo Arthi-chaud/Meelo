@@ -1,12 +1,13 @@
 import { useAtomValue } from "jotai";
-import { useEffect, useMemo } from "react";
-import { View } from "react-native";
+import { type RefObject, useEffect, useMemo } from "react";
+import { AppState, View } from "react-native";
 import Animated, {
 	useAnimatedStyle,
 	useSharedValue,
 	withTiming,
 } from "react-native-reanimated";
 import { StyleSheet } from "react-native-unistyles";
+import type { VideoPlayer, VideoViewRef } from "react-native-video";
 import { getSong } from "@/api/queries";
 import formatArtists from "@/utils/format-artists";
 import { useQuery } from "~/api";
@@ -67,4 +68,25 @@ export const useFormattedArtistName = () => {
 			currentTrack.featuring ?? song?.featuring,
 		);
 	}, [currentTrack, song]);
+};
+
+export const usePlayerPip = (
+	ref: RefObject<VideoViewRef>,
+	handle: VideoPlayer | null,
+) => {
+	useEffect(() => {
+		const sub = AppState.addEventListener("change", (state) => {
+			if (
+				state === "background" &&
+				ref.current?.canEnterPictureInPicture() &&
+				handle?.isPlaying
+			) {
+				ref.current?.enterPictureInPicture();
+			} else if (state === "active") {
+				ref.current?.exitPictureInPicture();
+			}
+		});
+
+		return () => sub.remove();
+	}, []);
 };
