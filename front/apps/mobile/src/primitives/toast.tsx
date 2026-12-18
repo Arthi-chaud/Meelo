@@ -18,6 +18,7 @@
 
 import { DeviceType, deviceType } from "expo-device";
 import { Pressable } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast, { type ToastConfig } from "react-native-toast-message";
 import { StyleSheet } from "react-native-unistyles";
 import { CheckIcon, ErrorIcon } from "@/ui/icons";
@@ -57,7 +58,8 @@ const toastConfig: ToastConfig = {
 };
 
 export const ToastManager = () => {
-	return <Toast config={toastConfig} />;
+	const { top } = useSafeAreaInsets();
+	return <Toast config={toastConfig} topOffset={top} />;
 };
 
 const styles = StyleSheet.create((theme, rt) => ({
