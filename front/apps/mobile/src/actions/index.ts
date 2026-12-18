@@ -86,6 +86,7 @@ export const PlayNext = (track: TrackState): Action => ({
 			text: i18next.t("toasts.willPlayNext", {
 				songName: track.track.name,
 			}),
+			image: track.track.illustration,
 		});
 	},
 });
@@ -99,6 +100,7 @@ export const PlayAfter = (track: TrackState): Action => ({
 			text: i18next.t("toasts.willPlayAfter", {
 				songName: track.track.name,
 			}),
+			image: track.track.illustration,
 		});
 	},
 });

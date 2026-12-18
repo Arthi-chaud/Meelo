@@ -17,32 +17,49 @@
  */
 
 import { DeviceType, deviceType } from "expo-device";
-import { Pressable } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast, { type ToastConfig } from "react-native-toast-message";
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
+import type IllustrationModel from "@/models/illustration";
 import { CheckIcon, ErrorIcon } from "@/ui/icons";
+import { Illustration } from "~/components/illustration";
 import { Text } from "~/primitives/text";
 
-type ToastProps = { text: string };
+type ToastProps = { text: string; image?: IllustrationModel | null };
 
 export const showSuccessToast = (t: ToastProps) => {
 	Toast.hide();
-	Toast.show({ type: "success", text1: t.text });
+	Toast.show({ type: "success", text1: t.text, props: { image: t.image } });
 };
 export const showErrorToast = (t: ToastProps) => {
 	Toast.hide();
-	Toast.show({ type: "error", text1: t.text });
+	Toast.show({ type: "error", text1: t.text, props: { image: t.image } });
 };
 
-type ToastComponentProps = { text: string; variant: "success" | "error" };
+type ToastComponentProps = {
+	text: string;
+	variant: "success" | "error";
+	image: IllustrationModel | null;
+};
 
-export const ToastComponent = ({ text, variant }: ToastComponentProps) => {
+export const ToastComponent = ({
+	text,
+	variant,
+	image,
+}: ToastComponentProps) => {
 	const Icon = variant === "success" ? CheckIcon : ErrorIcon;
+	const { theme } = useUnistyles();
 	styles.useVariants({ variant, isTablet: deviceType === DeviceType.TABLET });
 	return (
 		<Pressable style={styles.root} onPress={() => Toast.hide()}>
-			<Icon variant="Bold" style={styles.icon} />
+			{variant === "error" || !image ? (
+				<Icon variant="Bold" style={styles.icon} />
+			) : (
+				<View style={{ height: theme.fontSize.rem(3) }}>
+					<Illustration illustration={image} quality="low" />
+				</View>
+			)}
 			<Text variant="thirdTitle" style={styles.text}>
 				{text}
 			</Text>
@@ -51,10 +68,20 @@ export const ToastComponent = ({ text, variant }: ToastComponentProps) => {
 };
 
 const toastConfig: ToastConfig = {
-	success: ({ text1 }) => (
-		<ToastComponent text={text1 ?? ""} variant="success" />
+	success: ({ text1, props }) => (
+		<ToastComponent
+			text={text1 ?? ""}
+			variant="success"
+			image={props.image}
+		/>
 	),
-	error: ({ text1 }) => <ToastComponent text={text1 ?? ""} variant="error" />,
+	error: ({ text1, props }) => (
+		<ToastComponent
+			text={text1 ?? ""}
+			variant="error"
+			image={props.image}
+		/>
+	),
 };
 
 export const ToastManager = () => {
