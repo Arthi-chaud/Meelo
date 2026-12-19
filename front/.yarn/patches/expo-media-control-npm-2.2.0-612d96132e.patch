@@ -1,0 +1,53 @@
+diff --git a/ios/ExpoMediaControlModule.swift b/ios/ExpoMediaControlModule.swift
+index 5f52455a99f9b61369ddddf06e388166cd188f12..be7bd12acc09fe7ddc6ff89eb8ae2ed0211339fe 100644
+--- a/ios/ExpoMediaControlModule.swift
++++ b/ios/ExpoMediaControlModule.swift
+@@ -268,7 +268,7 @@ public class ExpoMediaControlModule: Module {
+     
+     // Convert metadata to MPNowPlayingInfoCenter format
+     var nowPlayingInfo: [String: Any] = [:]
+-    
++
+     // Basic information
+     if let title = metadata["title"] as? String {
+       nowPlayingInfo[MPMediaItemPropertyTitle] = title
+@@ -286,6 +286,10 @@ public class ExpoMediaControlModule: Module {
+       nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = duration
+     }
+ 
++    if let position = metadata["elapsedTime"] as? Double {
++      nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = position
++    }
++
+     if let isLiveStream = metadata["isLiveStream"] as? Bool {
+       nowPlayingInfo[MPNowPlayingInfoPropertyIsLiveStream] = NSNumber(value: isLiveStream)
+     }
+@@ -344,7 +348,7 @@ public class ExpoMediaControlModule: Module {
+       // No rating provided, disable rating controls
+       isRatingEnabled = false
+     }
+-    
++
+     // Update rating commands based on current metadata
+     updateRatingCommands()
+     
+@@ -420,8 +424,7 @@ public class ExpoMediaControlModule: Module {
+     // by an earlier updateMetadata call with a stale copy of the info dictionary
+     DispatchQueue.main.async { [weak self] in
+       guard let self = self else { return }
+-      var nowPlayingInfo = self.nowPlayingInfoCenter.nowPlayingInfo ?? [:]
+-
++      guard var nowPlayingInfo = nowPlayingInfoCenter.nowPlayingInfo else { return }
+       // Update elapsed time
+       nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = position
+ 
+@@ -493,9 +496,6 @@ public class ExpoMediaControlModule: Module {
+   private func configureAudioSession() async throws {
+     try await MainActor.run {
+       do {
+-        // First deactivate any existing session to avoid conflicts
+-        try? audioSession.setActive(false, options: .notifyOthersOnDeactivation)
+-        
+         // Try primary configuration with all features
+         try audioSession.setCategory(
+           .playback,

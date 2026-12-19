@@ -33,7 +33,7 @@
 		"expo-image": "^58.0.18",
 		"expo-linear-gradient": "^58.0.4",
 		"expo-linking": "~58.0.17",
-		"expo-media-control": "patch:expo-media-control@npm%3A1.0.12#~/.yarn/patches/expo-media-control-npm-1.0.12-d7bddfea85.patch",
+		"expo-media-control": "patch:expo-media-control@npm%3A2.2.0#~/.yarn/patches/expo-media-control-npm-2.2.0-612d96132e.patch",
 		"expo-network": "^58.0.5",
 		"expo-router": "~58.0.32",
 		"expo-screen-orientation": "~58.0.4",
