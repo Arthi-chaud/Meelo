@@ -143,7 +143,6 @@ export const PlayerContext = () => {
 					Command.PLAY,
 					Command.NEXT_TRACK,
 				],
-				notification: { showWhenClosed: true },
 				ios: { skipInterval: 15 },
 				android: { skipInterval: 15 },
 			});
