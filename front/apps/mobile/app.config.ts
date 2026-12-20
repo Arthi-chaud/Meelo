@@ -86,7 +86,7 @@ export default (_: ConfigContext): ExpoConfig => ({
 			"react-native-video",
 			{
 				enableBackgroundAudio: true,
-				//TODO Picture in picture
+				enableAndroidPictureInPicture: true,
 			},
 		],
 	],
