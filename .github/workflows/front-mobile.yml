@@ -194,8 +194,6 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Prebuild
         run: yarn run expo prebuild -p ios
-      - name: Build
-        run: CI=1 yarn run ios --no-bundler
       # NOTE: Caching Pods does not seem to improve compilation time
       - name: Set Version and Build number
         run: |
@@ -238,7 +236,6 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             PROVISIONING_PROFILE=${{ env.PROFILE_UUID }} \
             CODE_SIGN_IDENTITY="iPhone Distribution"
-
       - name: Export IPA
         run: |
           cd ios
