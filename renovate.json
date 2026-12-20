@@ -4,9 +4,6 @@
 		"config:recommended",
 		"group:monorepos"
 	],
-	"schedule": [
-		"before 5am on wednesday"
-	],
 	"labels": [
 		"Dependencies",
 		"release-note-ignore"
