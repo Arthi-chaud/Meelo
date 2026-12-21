@@ -44,7 +44,7 @@
 		"cookie-parser": "^1.4.7",
 		"fs": "^0.0.1-security",
 		"get-rgba-palette": "^2.0.1",
-		"helmet": "^8.1.0",
+		"helmet": "^9.0.0",
 		"http-proxy-middleware": "^4.0.0",
 		"md5": "^2.3.0",
 		"meilisearch": "^0.63.0",
