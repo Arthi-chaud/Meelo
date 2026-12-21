@@ -346,7 +346,24 @@ const IllustrationOrVideo = () => {
 	const currentTrack = useAtomValue(currentTrackAtom);
 
 	if (currentTrack?.track.type === "Video" && player) {
-		return <VideoView player={player} style={styles.video} />;
+		return (
+			<View
+				style={[
+					styles.videoContainer,
+					{
+						aspectRatio:
+							currentTrack.track.illustration?.aspectRatio ??
+							16 / 9,
+					},
+				]}
+			>
+				<VideoView
+					player={player}
+					resizeMode={"cover"}
+					style={styles.video}
+				/>
+			</View>
+		);
 	}
 	return (
 		<Illustration
@@ -382,6 +399,7 @@ const styles = StyleSheet.create((theme, _rt) => ({
 	illustration: {
 		aspectRatio: 1,
 		width: "100%",
+		justifyContent: "center",
 		alignItems: "center",
 	},
 	controls: {
@@ -428,8 +446,13 @@ const styles = StyleSheet.create((theme, _rt) => ({
 	videoButton: { flex: 0 },
 	trackName: { flex: 1, alignItems: "center" },
 	trackNameText: theme.fontStyles.semiBold,
-	video: {
+	videoContainer: {
 		width: "100%",
+		borderRadius: theme.borderRadius,
+		overflow: "hidden",
+	},
+	video: {
 		height: "100%",
+		width: "100%",
 	},
 }));
