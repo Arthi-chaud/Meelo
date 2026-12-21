@@ -9158,15 +9158,15 @@ __metadata:
   linkType: hard
 
 "react-native-gesture-handler@npm:~3.5.0":
-  version: 3.5.0
-  resolution: "react-native-gesture-handler@npm:3.5.0"
+  version: 3.5.1
+  resolution: "react-native-gesture-handler@npm:3.5.1"
   dependencies:
     "@types/react-test-renderer": "npm:^19.1.0"
     invariant: "npm:^2.2.4"
   peerDependencies:
     react: "*"
     react-native: "*"
-  checksum: 10c0/9202071bfcbb3d7152547db471fa21f0a46692613194d3fd78c4516b0431578612edeb1bd1b6c9f92daa2a3aa51ea8d0b36d9df60f14cefb7bd48330c81e5a58
+  checksum: 10c0/03600386ce949c889ce8362129d04f6727e3641ea771b7548930b10e2a87c52d09a31109077a5aeb636ae26ba02e8c1df61b64d21b0704c7713cf6d8ef789e2f
   languageName: node
   linkType: hard
 
