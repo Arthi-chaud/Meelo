@@ -1,7 +1,6 @@
 import * as Device from "expo-device";
 import { Stack, useRouter } from "expo-router";
 import * as ScreenOrientation from "expo-screen-orientation";
-import { setStatusBarHidden } from "expo-status-bar";
 import { useAtom, useAtomValue } from "jotai";
 import { useCallback, useEffect, useState } from "react";
 import { Platform } from "react-native";
@@ -45,9 +44,6 @@ export default function FullscreenVideoPlayer() {
 		if (isMobile) {
 			// Allowing mobiles to use landscape mode
 			ScreenOrientation.unlockAsync();
-		}
-		if (Platform.OS !== "ios") {
-			setStatusBarHidden(true);
 		}
 		return () => {
 			if (isMobile) {
