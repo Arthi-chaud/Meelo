@@ -4964,10 +4964,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"helmet@npm:^8.1.0":
-  version: 8.3.1
-  resolution: "helmet@npm:8.3.1"
-  checksum: 10c0/206713452d45ac26550faeae494003a5d832214547a4eb94f2348a4b757906ed5af50229d6d5a75b0cdeef3d3b0c76d13bd4fa0aa5acfc3ea94462b6fa4638fe
+"helmet@npm:^9.0.0":
+  version: 9.0.0
+  resolution: "helmet@npm:9.0.0"
+  checksum: 10c0/42e58dc4521550e026bb0c3d3c316cdea276c5b93bfe3969bef5d96fc2043b378a7ffab306be8984a2ceae4d9e4fc089087bfec49e6fabf71e358b985ad1f2fb
   languageName: node
   linkType: hard
 
@@ -5782,7 +5782,7 @@ __metadata:
     cookie-parser: "npm:^1.4.7"
     fs: "npm:^0.0.1-security"
     get-rgba-palette: "npm:^2.0.1"
-    helmet: "npm:^8.1.0"
+    helmet: "npm:^9.0.0"
     http-proxy-middleware: "npm:^4.0.0"
     md5: "npm:^2.3.0"
     meilisearch: "npm:^0.63.0"
