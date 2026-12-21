@@ -7756,10 +7756,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:8.0.2":
-  version: 8.0.2
-  resolution: "tar@npm:8.0.2"
-  checksum: 10c0/fbdf2240bbcf40e8a04a33f5ce5a0de51265bebc09a6a9fdefe913cd0ed15b26d7144d94fb5f535d8b2f1ab6a122b492b197310f533a73c9d5e7aee040a33157
+"tar@npm:8.1.7":
+  version: 8.1.7
+  resolution: "tar@npm:8.1.7"
+  checksum: 10c0/58a86ff76dc84a473b10fda1b42e1c52cf7813e48740ae864fe0468946f02cdab782a6cd1915d421b3a1ab23b3248bf62915ebcf22a843d50c17a8c4f117aa66
   languageName: node
   linkType: hard
 
