@@ -4847,7 +4847,7 @@ __metadata:
   resolution: "api@workspace:packages/api"
   dependencies:
     "@tanstack/react-query": "npm:^5.100.5"
-    jotai: "npm:3.0.2"
+    jotai: "npm:3.1.0"
     react: "npm:19.2.3"
     type-fest: "npm:^5.6.0"
     typescript: "npm:5.9.3"
@@ -7175,9 +7175,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jotai@npm:3.0.2":
-  version: 3.0.2
-  resolution: "jotai@npm:3.0.2"
+"jotai@npm:3.1.0":
+  version: 3.1.0
+  resolution: "jotai@npm:3.1.0"
   peerDependencies:
     "@types/react": ">=18.0.0"
     react: ">=18.0.0"
@@ -7186,7 +7186,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/c2d7824305e3451651acade0ea7e877e2e7e67b0efa213da210ffeb39b84b9103aa98f9f7534709bb22dd4fab74985e37ab19bbbb3fe9592c2015b8ad09877aa
+  checksum: 10c0/387ce66451a6403b85c198938735e3aec83ff393fc8659c60f7c3ed4bf275d3f765f0811d42a1fa71490c6e89af76d7b1a220e250b287de53f94a214c4b5cdc0
   languageName: node
   linkType: hard
 
@@ -8122,7 +8122,7 @@ __metadata:
     iconsax-react-nativejs: "npm:^0.0.8"
     infinite-controls: "workspace:^"
     intl-pluralrules: "npm:^2.0.1"
-    jotai: "npm:3.0.2"
+    jotai: "npm:3.1.0"
     models: "workspace:^"
     react: "npm:19.2.3"
     react-hook-form: "npm:^7.92.0"
@@ -10175,7 +10175,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "state@workspace:packages/state"
   dependencies:
-    jotai: "npm:3.0.2"
+    jotai: "npm:3.1.0"
     react: "npm:19.2.3"
     typescript: "npm:5.9.3"
   languageName: unknown
@@ -10870,7 +10870,7 @@ __metadata:
     core-js: "npm:^3.47.0"
     hls.js: "npm:^1.6.16"
     i18next: "npm:^26.0.8"
-    jotai: "npm:3.0.2"
+    jotai: "npm:3.1.0"
     material-ui-confirm: "npm:^4.0.0"
     mui-react-hook-form-plus: "npm:^1.5.1"
     next: "npm:16.4.6"
