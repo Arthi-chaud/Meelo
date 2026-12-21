@@ -6412,7 +6412,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"expo-status-bar@npm:^58.0.6":
+"expo-status-bar@npm:^58.0.6, expo-status-bar@npm:~58.0.5":
   version: 58.0.6
   resolution: "expo-status-bar@npm:58.0.6"
   peerDependencies:
@@ -6420,17 +6420,6 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 10c0/fe01148c99209bf3072a96e0d305f5101f68eea33b4b843dd46249a360a4e0f873c6626955536f6a9c4a1703bed3ad9b3f2854dd323434d81c9b2ef8237f0c71
-  languageName: node
-  linkType: hard
-
-"expo-status-bar@npm:~58.0.5":
-  version: 58.0.5
-  resolution: "expo-status-bar@npm:58.0.5"
-  peerDependencies:
-    expo: "*"
-    react: "*"
-    react-native: "*"
-  checksum: 10c0/6ea62534ac156af30a43c0f3ae350787709894f68491758642930dee7e109d8d2ecdb094901405723b11eb85c091ae08a35f0386954f0834e60bc610ca7e910c
   languageName: node
   linkType: hard
 
