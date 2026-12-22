@@ -10,9 +10,8 @@
 	],
 	"minimumReleaseAge": "10 days",
 	"separateMinorPatch": false,
-	"prHourlyLimit": 2,
-	"prConcurrentLimit": 3,
-	"branchConcurrentLimit": 3,
+	"prHourlyLimit": 5,
+	"prConcurrentLimit": 15,
 	"packageRules": [
 		{
 			"matchDatasources": [
