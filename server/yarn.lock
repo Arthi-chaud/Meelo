@@ -5785,7 +5785,7 @@ __metadata:
     helmet: "npm:^9.0.0"
     http-proxy-middleware: "npm:^4.0.0"
     md5: "npm:^2.3.0"
-    meilisearch: "npm:^0.63.0"
+    meilisearch: "npm:^0.64.0"
     mime: "npm:^3.0.0"
     nestjs-form-data: "npm:^11.0.1"
     nestjs-meilisearch: "patch:nestjs-meilisearch@npm%3A3.0.0#~/.yarn/patches/nestjs-meilisearch-npm-3.0.0-3b2c5df2ca.patch"
@@ -5813,10 +5813,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"meilisearch@npm:^0.63.0":
-  version: 0.63.0
-  resolution: "meilisearch@npm:0.63.0"
-  checksum: 10c0/930fef5e5b07441ece2daf6b13f172ff3c0b9de4d4c1ead8a61e2da6571c4cde6b64ffba9f2bedc1b190eb7c798cc981d439dd08263273cebaf865b24c6f1f84
+"meilisearch@npm:^0.64.0":
+  version: 0.64.2
+  resolution: "meilisearch@npm:0.64.2"
+  checksum: 10c0/fc05b2fdce210ff999bca9b5046bd24ce9c72dbf381fd7136b24122bc89986e02ec8cb0304ec68dec3b2bbe5866f5001f142fe084ab4b235a3f22fef24393905
   languageName: node
   linkType: hard
 
