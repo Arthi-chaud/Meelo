@@ -29,12 +29,7 @@ import Logger from "src/logger/logger";
 const QueueName = "meelo";
 
 type ResourceCreationEventType =
-	| "artist"
-	| "album"
-	| "song"
-	| "area"
-	| "label"
-	| "series";
+	"artist" | "album" | "song" | "area" | "label" | "series";
 
 // Should be numbers between 1 and 5. The higher, the more important
 export enum ResourceEventPriority {

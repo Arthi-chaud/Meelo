@@ -27,8 +27,7 @@ import { getUser } from "~/hooks/user";
 import type Action from "./";
 
 type RefreshableResourceType =
-	| Parameters<API["refreshLocalMetadata"]>[0]
-	| "artist";
+	Parameters<API["refreshLocalMetadata"]>[0] | "artist";
 
 const RefreshMetadataActionContent = ({
 	resourceType,

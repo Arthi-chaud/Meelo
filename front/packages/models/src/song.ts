@@ -73,11 +73,7 @@ export const Song = Resource.concat(
 export type Song = yup.InferType<typeof Song>;
 
 export type SongInclude =
-	| "artist"
-	| "lyrics"
-	| "featuring"
-	| "master"
-	| "illustration";
+	"artist" | "lyrics" | "featuring" | "master" | "illustration";
 
 export const SongRelations = yup.object({
 	artist: Artist.required(),
