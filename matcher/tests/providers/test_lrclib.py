@@ -21,13 +21,19 @@ class TestLrcLib:
     @pytest.mark.asyncio(loop_scope="module")
     async def test_search_song(self, ctx, subtests):
         scenarios: List[Tuple[str, str, List[str], int, List[int]]] = [
-            ("E.T.", "Katy Perry", ["Kanye West"], 230, [960041, 3695008, 1031603]),
+            (
+                "E.T.",
+                "Katy Perry",
+                ["Kanye West"],
+                230,
+                [960041, 3695008, 1031603, 36692574],
+            ),
             (
                 "It Should Be Easy",
                 "Britney Spears",
                 ["will.i.am"],
                 209,
-                [15055522],
+                [15055522, 30965656],
             ),
             ("Get The Party Started", "P!nk", [], 192, [694905, 1334986, 1902620]),
             ("Intro", "Girls Aloud", [], 42, [141026, 141025]),
@@ -44,14 +50,14 @@ class TestLrcLib:
                 "David Guetta",
                 ["Rihanna"],
                 167,
-                [3145103],
+                [3145103, 27023287],
             ),
             (
                 "Morenito",
                 "Stephane Pompougnac",
                 ["Clementine"],
                 334,
-                [7379532],
+                [7379532, 5387223],
             ),
         ]
         provider: LrcLibProvider = Context().get().get_provider_or_raise(LrcLibProvider)
