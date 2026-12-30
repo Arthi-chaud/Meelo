@@ -191,7 +191,8 @@
 		"home": "Oh wow, c'est silencieux par ici…",
 		"lyrics": "Pas de paroles pour chanter à tue-tête :(",
 		"playlist": "Il n'y a aucun morceau dans cette playlist… pour l'instant !",
-		"playlists": "Il n'y a aucune playlist… pour l'instant !"
+		"playlists": "Il n'y a aucune playlist… pour l'instant !",
+		"queue": "La file d'attente est vide"
 	},
 	"errors": {
 		"errorOccured": "Oups… Une erreur est survenue",
