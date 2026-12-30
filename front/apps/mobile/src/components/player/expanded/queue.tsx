@@ -1,6 +1,7 @@
 import { BottomSheetDraggableView } from "@gorhom/bottom-sheet";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
 import { View } from "react-native";
 import DraggableFlatList, {
 	ScaleDecorator,
@@ -14,7 +15,7 @@ import {
 	skipTrackAtom,
 	type TrackState,
 } from "@/state/player";
-import { DeleteIcon, DownloadIcon } from "@/ui/icons";
+import { DeleteIcon, DownloadIcon, PlaylistIcon } from "@/ui/icons";
 import formatArtists from "@/utils/format-artists";
 import { useQueryClient } from "~/api";
 import { ListItem } from "~/components/item/list-item";
@@ -23,6 +24,7 @@ import * as Haptics from "~/haptics";
 import { Divider } from "~/primitives/divider";
 import { Icon } from "~/primitives/icon";
 import { Pressable } from "~/primitives/pressable";
+import { Text } from "~/primitives/text";
 import { breakpoints } from "~/theme";
 
 export const Queue = () => {
@@ -30,6 +32,7 @@ export const Queue = () => {
 	const queryClient = useQueryClient();
 	const playlist = useAtomValue(playlistAtom);
 	const reorderTracks = useSetAtom(reorderAtom);
+	const { t } = useTranslation();
 	const removeTrack = useSetAtom(removeTrackAtom);
 	const cursor = useAtomValue(cursorAtom);
 	const skipTrack = useSetAtom(skipTrackAtom);
@@ -57,30 +60,45 @@ export const Queue = () => {
 	return (
 		<View style={styles.root}>
 			<Divider h />
-			<BottomSheetDraggableView>
-				<DraggableFlatList
-					data={playlist.slice(cursor + 1)}
-					onDragEnd={({ from, to }) => onDragEnd(from, to)}
-					keyExtractor={(t, idx) => `${t.track.id}-${idx}`}
-					renderItem={({ item: t, drag }) => {
-						const idx = playlist.indexOf(t) - cursor - 1;
-						return (
-							<ScaleDecorator>
-								<QueueItem
-									onDrag={() => {
-										drag();
-										Haptics.onDragStart();
-									}}
-									track={t}
-									onPress={() => onItemPress(idx)}
-									onDelete={() => onItemDelete(idx)}
-								/>
-								<Divider h />
-							</ScaleDecorator>
-						);
-					}}
-				/>
-			</BottomSheetDraggableView>
+			{playlist.length === 0 || cursor >= playlist.length - 1 ? (
+				<View style={styles.emptyState}>
+					<Icon
+						icon={PlaylistIcon}
+						variant="Broken"
+						style={styles.emptyStateIcon}
+					/>
+					<Text
+						content={t("emptyState.queue")}
+						variant="thirdTitle"
+						color="secondary"
+					/>
+				</View>
+			) : (
+				<BottomSheetDraggableView>
+					<DraggableFlatList
+						data={playlist.slice(cursor + 1)}
+						onDragEnd={({ from, to }) => onDragEnd(from, to)}
+						keyExtractor={(t, idx) => `${t.track.id}-${idx}`}
+						renderItem={({ item: t, drag }) => {
+							const idx = playlist.indexOf(t) - cursor - 1;
+							return (
+								<ScaleDecorator>
+									<QueueItem
+										onDrag={() => {
+											drag();
+											Haptics.onDragStart();
+										}}
+										track={t}
+										onPress={() => onItemPress(idx)}
+										onDelete={() => onItemDelete(idx)}
+									/>
+									<Divider h />
+								</ScaleDecorator>
+							);
+						}}
+					/>
+				</BottomSheetDraggableView>
+			)}
 		</View>
 	);
 };
@@ -131,4 +149,14 @@ const styles = StyleSheet.create((theme) => ({
 	trailingRow: { flexDirection: "row", gap: theme.gap(1) },
 	deleteIcon: { color: theme.colors.error },
 	downloadedIcon: { color: theme.colors.divider },
+	emptyState: {
+		flex: 1,
+		alignItems: "center",
+		justifyContent: "center",
+		gap: theme.gap(2),
+	},
+
+	emptyStateIcon: {
+		color: theme.colors.text.secondary,
+	},
 }));

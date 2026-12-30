@@ -193,7 +193,8 @@
 		"home": "Oh wow, it's quiet in here…",
 		"lyrics": "No lyrics to sing along to :(",
 		"playlist": "There are no songs in this playlist… yet!",
-		"playlists": "There are no playlists… yet!"
+		"playlists": "There are no playlists… yet!",
+		"queue": "The queue is empty"
 	},
 	"errors": {
 		"errorOccured": "Oops… An error occured",
