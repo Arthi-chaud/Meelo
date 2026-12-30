@@ -1,4 +1,5 @@
 # This compose allows to setup the whole project in the production environment
+name: meelo
 services:
   traefik:
     image: traefik:v3.7

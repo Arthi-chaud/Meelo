@@ -1,4 +1,5 @@
 # This compose allows to build the whole project in a "production"-like environment
+name: meelo-local
 services:
   traefik:
     image: traefik:v3.7

@@ -1,3 +1,4 @@
+name: meelo-dev
 services:
   server:
     init: true
