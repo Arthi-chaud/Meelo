@@ -44,19 +44,22 @@ class LrcLibProvider(BaseProviderBoilerplate[LrcLibSettings], HasSession):
         return ClientSession(
             base_url="https://lrclib.net/",
             headers={
-                "User-Agent": f"Meelo Matcher {Context.get().settings.version} (github.com/Arthi-chaud/meelo)"
+                "User-Agent": f"Meelo Matcher {Context.get().settings.version} (https://github.com/Arthi-chaud/meelo)",
+                "Lrclib-App-Id": "QTDhbFDfv4sO5V1TzJj06YBpUVThpp0PKY3LJwGHZds",
             },
         )
 
     async def _fetch(self, route: str):
-        async with self.get_session().get("/api/" + route) as response:
+        async with self.get_session().get("/api" + route) as response:
             return await response.json()
 
     def _candidate_is_valid(self, item: Any, duration: int | None):
         if item.get("id") is None:
             return False
         item_duration = item.get("duration")
-        return duration and item_duration and abs(duration - item_duration) > 2
+        if duration is not None and item_duration is not None:
+            return abs(duration - item_duration) <= 2
+        return True
 
     def _get_song_id_from_url(self, resource_url: str) -> str | None:
         url = urlparse(normalise_url_for_parse(resource_url))

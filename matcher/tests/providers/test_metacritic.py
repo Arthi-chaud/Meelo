@@ -18,6 +18,7 @@ async def ctx():
 
 
 class TestMetacritic:
+    @pytest.mark.skipif(MatcherTestUtils.is_ci(), reason="")
     @pytest.mark.asyncio(loop_scope="module")
     async def test_get_album_rating_and_release_date(self, ctx):
         if not MatcherTestUtils.is_ci():

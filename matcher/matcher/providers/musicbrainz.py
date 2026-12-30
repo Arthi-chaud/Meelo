@@ -68,8 +68,8 @@ from .session import HasSession
 # Stolen from https://github.com/alastair/python-musicbrainzngs/blob/master/musicbrainzngs/musicbrainz.py
 class RateLimiter:
     def __init__(self):
-        self.limit_interval = 1.0
-        self.limit_requests = 1 if Context.is_ci() else 2
+        self.limit_interval = 2.0
+        self.limit_requests = 1
         self.last_call = 0.0
         self.lock = asyncio.Lock()
         self.remaining_requests = None
@@ -181,7 +181,7 @@ class MusicBrainzProvider(BaseProviderBoilerplate[MusicBrainzSettings], HasSessi
     def mk_session(self) -> ClientSession:
         return CachedSession(
             base_url="https://musicbrainz.org/",
-            cache=CacheBackend(expire_after=3),
+            cache=CacheBackend(expire_after=3, allowed_codes=(200, 201)),
             headers={
                 "User-Agent": f"Meelo Matcher/{Context.get().settings.version} ( github.com/Arthi-chaud/Meelo )"
             },

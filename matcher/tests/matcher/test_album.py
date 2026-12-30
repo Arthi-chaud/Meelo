@@ -26,6 +26,7 @@ class TestMatchAlbum:
             "Confessions on a Dancefloor",
             ["Madonna"],
             AlbumType.STUDIO,
+            None,
             LocalIdentifiers(),
         )
         # Type
@@ -96,6 +97,7 @@ class TestMatchAlbum:
             "The Tortured Poets Department",
             ["Taylor Swift"],
             AlbumType.STUDIO,
+            None,
             LocalIdentifiers(),
         )
         # Type
@@ -143,7 +145,7 @@ class TestMatchAlbum:
     @pytest.mark.asyncio(loop_scope="module")
     async def test_get_album_no_rating(self, ctx):
         res = await match_album(
-            1, "Aéromusical", ["Superbus"], AlbumType.STUDIO, LocalIdentifiers()
+            1, "Aéromusical", ["Superbus"], AlbumType.STUDIO, None, LocalIdentifiers()
         )
         # Rating
         assert res.metadata.rating is None
@@ -184,6 +186,7 @@ class TestMatchAlbum:
             "Confessions on a Dancefloor",
             ["Madonna"],
             AlbumType.STUDIO,
+            None,
             LocalIdentifiers(),
         )
         # Teardown
@@ -201,6 +204,7 @@ class TestMatchAlbum:
             "(How to Live) as Ghosts",
             ["10 Years"],
             AlbumType.LIVE,
+            None,
             LocalIdentifiers(),
         )
         # Teardown

@@ -302,12 +302,14 @@ class GeniusProvider(BaseProviderBoilerplate[GeniusSettings], HasSession):
 
     def _get_song_description(self, song: Any) -> str | None:
         html = song
-        divs = html.find_all("div", class_=re.compile(r"^SongDescription[-_].+"))
+        divs = html.find_all("div", class_=re.compile(r"^Annotation__Container[-_].+"))
         for div in divs:
             if "start the song bio" in div.get_text().lower():
                 return
         # Note: There are 2 matching divs, which are nested. We are interested in the second one
-        div = divs[1:][0].find(class_=re.compile(r"^RichText__Container"))
+        if len(divs) == 0:
+            return None
+        div = divs[0].find(class_=re.compile(r"^RichText__Container"))
         return self._clean_html(div)
 
     def _clean_html(self, divs: Any) -> str | None:
