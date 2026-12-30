@@ -1,0 +1,107 @@
+
+name: Dockerize
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - .github/workflows/dockerize.yml
+      - "*/Dockerfile"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  Dockerize:
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - name: server
+          display_name: Server
+          source_dir: ./server
+        - name: scanner
+          display_name: Scanner
+          source_dir: ./scanner
+        - name: matcher
+          display_name: Matcher
+          source_dir: ./matcher
+        - name: front
+          display_name: Front
+          source_dir: ./front
+    name: ${{ matrix.display_name }} 
+    env:
+      USE_DOCKERHUB: ${{ secrets.DOCKER_USERNAME && secrets.DOCKER_TOKEN && 'true' || 'false' }}
+    steps:
+    - name: Check out the repo
+      uses: actions/checkout@v7
+    - name: Check if the image should be pushed
+      run: |
+        echo "SHOULD_PUBLISH=$([ "${GITHUB_REF_NAME}" == "main" ] || [ "${GITHUB_REF_TYPE}" == "tag" ] && echo "true" || echo "false")" >> $GITHUB_ENV
+    - uses: dorny/paths-filter@v4
+      id: filter
+      if: github.event_name != 'release'
+      with:
+        filters: |
+          source_changed:
+            - '${{matrix.source_dir}}/**'
+            - '.github/workflows/dockerize.yml'
+    - name: Get Tag
+      if: ${{ github.event_name == 'release' }}
+      run: echo "VERSION=${{ github.event.release.tag_name }}" >> $GITHUB_ENV
+    - name: Get Commit
+      if: ${{ github.event_name != 'release' }}
+      run: echo "VERSION=$(git rev-parse --short ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }})" >> $GITHUB_ENV
+    
+    - name: Log in to Docker Hub
+      if: env.SHOULD_PUBLISH == 'true' && env.USE_DOCKERHUB == 'true'
+      uses: docker/login-action@v4
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_TOKEN }}
+    - name: Log in to the GitHub Container registry
+      uses: docker/login-action@v4
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Set up QEMU
+      uses: docker/setup-qemu-action@v4
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+    - name: Get GHCR image name 
+      run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}-${{ matrix.name }}" >> "$GITHUB_ENV"
+    - name: Extract metadata (tags, labels) for Docker
+      id: meta
+      uses: docker/metadata-action@v6
+      with:
+        images: |
+          arthichaud/meelo-${{ matrix.name }},enable=${{ env.USE_DOCKERHUB }}
+          ${{ env.IMAGE }}
+        tags: |
+          type=edge
+          type=semver,pattern={{version}}
+          type=semver,pattern={{major}}.{{minor}}
+    - name: Build and push Images
+      uses: docker/build-push-action@v7
+      if: github.event_name == 'release' || steps.filter.outputs.source_changed == 'true' || github.event_name == 'workflow_dispatch' 
+      with:
+        context: ${{matrix.source_dir}}
+        push: ${{ env.SHOULD_PUBLISH == 'true' }}
+        file: ${{matrix.source_dir}}/Dockerfile
+        platforms: ${{ env.SHOULD_PUBLISH == 'true' && 'linux/amd64,linux/arm64' || 'linux/amd64' }}
+        cache-from: type=registry,ref=${{ env.IMAGE }}:cache-do-not-use
+        cache-to: ${{ env.SHOULD_PUBLISH == 'true' && format('type=registry,ref={0}:cache-do-not-use,mode=max', env.IMAGE) || '' }}
+        build-args: |
+          VERSION=${{ env.VERSION }}
+        tags: ${{steps.meta.outputs.tags}}
+        labels: ${{ steps.meta.outputs.labels }}
+
