@@ -8,7 +8,7 @@
 	"license": "GNU GENERAL PUBLIC LICENSE v3",
 	"scripts": {
 		"lint": "biome lint",
-		"prebuild": "yarn run prisma generate",
+		"prebuild": "node --liftoff-only node_modules/prisma generate",
 		"build": "yarn prebuild && nest build",
 		"start": "nest start",
 		"format": "yarn run biome format --write",
