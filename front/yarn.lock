@@ -3227,14 +3227,14 @@ __metadata:
   linkType: hard
 
 "@mui/x-data-grid@npm:^9.6.0":
-  version: 9.19.0
-  resolution: "@mui/x-data-grid@npm:9.19.0"
+  version: 9.20.0
+  resolution: "@mui/x-data-grid@npm:9.20.0"
   dependencies:
     "@babel/runtime": "npm:^7.29.7 || ^8.0.0"
     "@base-ui/utils": "npm:^0.5.0"
     "@mui/utils": "npm:^9.6.0"
     "@mui/x-internals": "npm:9.19.0"
-    "@mui/x-virtualizer": "npm:0.7.7"
+    "@mui/x-virtualizer": "npm:0.8.0"
     clsx: "npm:^2.1.1"
     prop-types: "npm:^15.8.1"
     use-sync-external-store: "npm:^1.7.0"
@@ -3250,13 +3250,13 @@ __metadata:
       optional: true
     "@emotion/styled":
       optional: true
-  checksum: 10c0/11b4478cbf30fd82c748c38fb4b2149be9c1e9036e0214233323d89a0849721a4010ea93bd726f704071eda4ba1cb5a67434903b91e13eaef777571aa02e1b9a
+  checksum: 10c0/4a63195853d8f85612eb1d76063d33656373f3f1e42f031aa403a029b10091e0cd9259fef83c6800814ce9cd6676308d457c0f7f7e1b28b9d4ad34f63f56f1f3
   languageName: node
   linkType: hard
 
 "@mui/x-date-pickers@npm:^9.6.0":
-  version: 9.19.0
-  resolution: "@mui/x-date-pickers@npm:9.19.0"
+  version: 9.20.0
+  resolution: "@mui/x-date-pickers@npm:9.20.0"
   dependencies:
     "@babel/runtime": "npm:^7.29.7 || ^8.0.0"
     "@mui/utils": "npm:^9.6.0"
@@ -3298,7 +3298,7 @@ __metadata:
       optional: true
     moment-jalaali:
       optional: true
-  checksum: 10c0/4c6fd4534e002a8c689acaf288c2ceb806d17a22539c963a6245c7adb8910d3dd22223793ca4a079c28d0fc599435b9a254d88e707b5f4907266031215abbe3f
+  checksum: 10c0/9a854936904d6f836641b67027176eb5509299493e075abde6d7764d6872a526e1821374e13a91f17b730bf60384bff4b715c08d4a937825f3b552ad370add0c
   languageName: node
   linkType: hard
 
@@ -3316,9 +3316,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/x-virtualizer@npm:0.7.7":
-  version: 0.7.7
-  resolution: "@mui/x-virtualizer@npm:0.7.7"
+"@mui/x-virtualizer@npm:0.8.0":
+  version: 0.8.0
+  resolution: "@mui/x-virtualizer@npm:0.8.0"
   dependencies:
     "@babel/runtime": "npm:^7.29.7 || ^8.0.0"
     "@base-ui/utils": "npm:^0.5.0"
@@ -3327,7 +3327,7 @@ __metadata:
   peerDependencies:
     react: ^17.0.0 || ^18.0.0 || ^19.0.0
     react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/09dc933bfa0775416cf8a1f5bf345eea46360b3ed36848072bde2d7f19809be660043ef285edd20675b4a4f06846a682a4a060a8dbd29aadd68ab0376030c19a
+  checksum: 10c0/ebd2e93e650af08e3db1d8e542e85110476f2a9b2fb697a7f0197c9340c99afec0e8fa1cc6c3a2c2d7d2c884028a3a2c1cf299602a2a5c8920a5c33015579d11
   languageName: node
   linkType: hard
 
