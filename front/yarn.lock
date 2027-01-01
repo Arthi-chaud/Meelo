@@ -8252,7 +8252,7 @@ __metadata:
     react-native-svg: "npm:15.16.2"
     react-native-toast-message: "npm:^2.5.2"
     react-native-unistyles: "npm:3.9.1"
-    react-native-uuid: "npm:^3.0.0"
+    react-native-uuid: "npm:^4.0.0"
     react-native-video: "npm:^7.0.0-beta.10"
     react-native-worklets: "npm:^0.14.0"
     state: "workspace:^"
@@ -9316,15 +9316,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-uuid@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "react-native-uuid@npm:3.0.0"
+"react-native-uuid@npm:^4.0.0":
+  version: 4.0.1
+  resolution: "react-native-uuid@npm:4.0.1"
   peerDependencies:
     react-native: ">=0.74.0"
   peerDependenciesMeta:
     react-native:
       optional: true
-  checksum: 10c0/ec910e5c80da370a7fd8efbeccf4b183538f72f954af8ab8520b77af471a12b0369c93e51099cfd3b404314a3f0e3a404e68a2048e28d0bc0db1c0840b2a645e
+  checksum: 10c0/b99a67815e02c3f2c3ff3d33cc85b6d260be0703564ed3ab51576e78a01279c58b8872bd2cb2a476fc692eddd0d7bf19499ed9d6e9ee1beb5f452532d571d744
   languageName: node
   linkType: hard
 
