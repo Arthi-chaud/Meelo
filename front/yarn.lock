@@ -9317,14 +9317,14 @@ __metadata:
   linkType: hard
 
 "react-native-uuid@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "react-native-uuid@npm:3.0.0"
+  version: 3.1.2
+  resolution: "react-native-uuid@npm:3.1.2"
   peerDependencies:
     react-native: ">=0.74.0"
   peerDependenciesMeta:
     react-native:
       optional: true
-  checksum: 10c0/ec910e5c80da370a7fd8efbeccf4b183538f72f954af8ab8520b77af471a12b0369c93e51099cfd3b404314a3f0e3a404e68a2048e28d0bc0db1c0840b2a645e
+  checksum: 10c0/38b4fcdcaa96a2fccb927376852942537c9b5024036896051936a507bdba8bb385a21843730b10d5deea1c49475556d75cad5834f22d311aaa5d185dc3ebee71
   languageName: node
   linkType: hard
 
