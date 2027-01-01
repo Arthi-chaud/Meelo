@@ -2998,13 +2998,13 @@ __metadata:
   linkType: hard
 
 "@kesha-antonov/react-native-background-downloader@npm:^5.0.0":
-  version: 5.1.1
-  resolution: "@kesha-antonov/react-native-background-downloader@npm:5.1.1"
+  version: 5.3.1
+  resolution: "@kesha-antonov/react-native-background-downloader@npm:5.3.1"
   peerDependencies:
     react-native: ">=0.57.0"
   bin:
     react-native-background-downloader: bin/react-native-background-downloader.js
-  checksum: 10c0/a5c75f58d567c21b671dc006dbf3e04781eb91930724fb3fbdc07aa82359e49abbb2a9164e35620e8e9ee26f7a9656d4555c628c9edc48fbcf62eba04421c76c
+  checksum: 10c0/cc50966fc2faa12b9400db7aeb3ada10a57a9c153f2e2a0584603c88d7df60ae21062e681647dfa1605625d7edc54ce8350e49ab11032a6d628466d2a3594b03
   languageName: node
   linkType: hard
 
